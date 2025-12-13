@@ -30,8 +30,16 @@ class QuantumState:
         Simulates measurement of the quantum state.
         Returns an integer outcome.
         """
-        probabilities = np.abs(self.state) ** 2
-        return np.random.choice(self.dim, p=probabilities)
+        probabilities = self.probabilities
+        measured_index = np.random.choice(self.dim, p=probabilities)
+
+        self.state = np.zeros(self.dim, dtype=complex)
+        self.state[measured_index] = 1.0
+
+        return measured_index
+
+    def probabilities(self):
+        return np.abs(self.state) ** 2
 
     def __repr__(self):
         return f"QuantumState({self.num_qubits} qubits)"
